@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EAF4FB"/>
+      <stop offset="1" stop-color="#DDEFF4"/>
+    </linearGradient>
+    <linearGradient id="vessel" x1="209" y1="70" x2="430" y2="290" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#54AFC8"/>
+      <stop offset="1" stop-color="#1176A5"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h640v360H0z"/>
+  <circle cx="320" cy="180" r="128" stroke="#B9D7E5" stroke-dasharray="5 9" stroke-width="2"/>
+  <path d="M324 278V178m0 0c0-34-25-49-51-49m51 49c0-35 27-51 53-51m-53 53c0 25-18 37-43 45m43-45c0 25 18 37 43 45m-94-92-31-30m31 30 1-36m103 28 31-30m-31 30-1-36M281 128l-24-3m121 2 24-3" stroke="url(#vessel)" stroke-linecap="round" stroke-linejoin="round" stroke-width="13"/>
+  <path d="M324 275v18" stroke="#0B5E89" stroke-linecap="round" stroke-width="16"/>
+  <circle cx="324" cy="178" r="14" fill="#E8FAF7" stroke="#0B5E89" stroke-width="5"/>
+  <circle cx="274" cy="129" r="8" fill="#36A9B6"/>
+  <circle cx="377" cy="127" r="8" fill="#36A9B6"/>
+  <path d="M220 271h57m86 0h57" stroke="#B5D9E5" stroke-linecap="round" stroke-width="4"/>
+</svg>

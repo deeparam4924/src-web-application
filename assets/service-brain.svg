@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E9F4FB"/>
+      <stop offset="1" stop-color="#DDF1F2"/>
+    </linearGradient>
+    <linearGradient id="brain" x1="224" y1="77" x2="428" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#64BBD0"/>
+      <stop offset="1" stop-color="#187DAA"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h640v360H0z"/>
+  <circle cx="320" cy="180" r="127" stroke="#B9D7E5" stroke-dasharray="5 9" stroke-width="2"/>
+  <path d="M311 105c-24-36-80-21-84 19-30 6-43 45-22 67-13 30 7 61 39 61 11 31 48 39 71 16 24 24 62 14 71-16 31 0 51-32 37-61 20-23 7-61-22-67-6-40-59-54-83-19-2 2-4 5-6 8-2-3-4-6-6-8Z" fill="url(#brain)" stroke="#0B5E89" stroke-linejoin="round" stroke-width="5"/>
+  <path d="M314 111c-7 22-4 40 6 55 11 16 10 29 1 43-10 15-9 37 2 57M259 133c22 2 35 15 38 37m-67 18c22-5 41 2 52 21m95-76c-22 2-35 15-38 37m67 18c-22-5-41 2-52 21M288 115c-5 17 2 30 19 39m43-39c5 17-2 30-19 39m-70 70c13 1 23 10 25 24m87-24c-13 1-23 10-25 24" stroke="#D8F3F4" stroke-linecap="round" stroke-width="4"/>
+  <circle cx="321" cy="181" r="9" fill="#E8FAF7"/>
+</svg>

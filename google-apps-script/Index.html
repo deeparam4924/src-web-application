@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <title>Dr. S. R. Choudhary | Neurosurgeon &amp; Spine Surgeon, Udaipur, Rajasthan</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root{--navy:#0d3152;--navy-2:#174a70;--blue:#246f96;--teal:#2aa7a2;--ink:#183449;--muted:#637789;--soft:#f3f8fa;--line:#dde8ed;font-family:Manrope,Arial,sans-serif;color:var(--ink);background:var(--soft);font-synthesis:none}
+    *{box-sizing:border-box}
+    body{margin:0;padding:32px 16px;background:linear-gradient(135deg,#edf5f8,#f8fbfc)}
+    main{max-width:760px;margin:0 auto;padding:clamp(22px,5vw,44px);background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 44px rgba(13,49,82,.10);animation:portal-enter .45s ease both}
+    .eyebrow{margin:0 0 12px;color:var(--blue);font-size:.75rem;font-weight:800;letter-spacing:.14em}
+    h1{margin:0 0 12px;color:var(--navy);font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.12;letter-spacing:-.05em}
+    .intro,.notice{color:var(--muted);line-height:1.65}
+    form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+    .field,.full{min-width:0}
+    .full{grid-column:1/-1}
+    label{display:block;margin-bottom:7px;color:var(--navy);font-size:.9rem;font-weight:750}
+    input,select{width:100%;height:48px;min-height:48px;padding:0 13px;border:1px solid #c9d9e1;border-radius:10px;background-color:#fff;color:var(--ink);font:600 .94rem Manrope,Arial,sans-serif;transition:border-color .2s,box-shadow .2s}
+    select{appearance:none;-webkit-appearance:none;padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='m4 6 4 4 4-4' stroke='%235d7283' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:16px 16px;cursor:pointer}
+    select:disabled{background-color:#f3f7f9;color:#899ba8;cursor:not-allowed}
+    input[type=date]{color-scheme:light}
+    input[type=date]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.72}
+    input:focus,select:focus,button:focus-visible{outline:3px solid rgba(42,167,162,.24);outline-offset:2px;border-color:var(--blue);box-shadow:0 0 0 3px rgba(42,167,162,.08)}
+    .hint,.status{margin:0;padding:11px 13px;border-radius:10px;background:#edf5f8;color:#4c687a;font-size:.86rem;line-height:1.55}
+    .step{padding:16px;border:1px solid var(--line);border-radius:14px;background:#f9fcfd}
+    .step h2{margin:0 0 7px;font-size:1.05rem;color:var(--navy)}
+    .step p{margin:0 0 12px;color:var(--muted);font-size:.88rem;line-height:1.6}
+    .otp-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+    .consent{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid var(--line);border-radius:10px;color:#536a7a;font-size:.83rem;line-height:1.5}
+    .consent input{width:18px;min-height:18px;height:18px;margin:2px 0 0;padding:0;border:1px solid #bdd1dc;border-radius:4px;accent-color:var(--teal)}
+    button{min-height:46px;padding:11px 16px;border:0;border-radius:10px;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;font:800 .9rem Manrope,Arial,sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(13,49,82,.12);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+    button:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 12px 25px rgba(13,49,82,.18)}
+    button.secondary{border:1px solid #c9d9e1;background:#fff;color:var(--navy);box-shadow:none}
+    button.secondary:not(:disabled):hover{background:#f3f8fa;box-shadow:0 8px 18px rgba(13,49,82,.08)}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    .submit{width:100%;min-height:50px}
+    .error{background:#fff4ed;color:#8a3c20}
+    .success{background:#edf8f3;color:#21624c}
+    .test-mode-banner{margin:0 0 20px;padding:13px 15px;border:1px solid #e8c89c;border-radius:10px;background:#fff8e9;color:#744b15;font-size:.86rem;line-height:1.55}
+    .notice{margin:22px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:.82rem}
+    .notice strong{color:var(--navy)}
+    @keyframes portal-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+    @media(prefers-reduced-motion:reduce){main{animation:none}button,input,select{transition:none}}
+    @media(max-width:600px){body{padding:14px 10px}main{padding:22px 16px;border-radius:15px}form{grid-template-columns:1fr;gap:14px}.full{grid-column:1}.otp-row{grid-template-columns:1fr}.otp-row button{width:100%}}
+  </style>
+</head>
+<body>
+<main>
+  <? if (appointmentTestMode) { ?>
+  <p class="test-mode-banner" role="alert"><strong>TEST MODE ONLY:</strong> OTP and SMS are disabled. Use test information only, keep web app access restricted to your account, and turn this mode off before public use.</p>
+  <? } ?>
+  <p class="eyebrow">DR. S. R. CHOUDHARY · NEUROSURGERY</p>
+  <h1>Request an appointment</h1>
+  <p class="intro">Choose a clinic and a date. Your request is sent only after mobile verification; the clinic will contact you to confirm availability.</p>
+  <form id="appointment-form">
+    <div class="field full">
+      <label for="location">Clinic location</label>
+      <select id="location" required>
+        <option value="">Select a clinic</option>
+        <option>Udaipur — Paras Hospital</option>
+        <option>Bhinmal — Bhupendra Multispeciality Hospital</option>
+        <option>Bhinmal — Bhinmal Hospital</option>
+        <option>Sanchore — Shims Hospital</option>
+      </select>
+    </div>
+    <p class="hint full" id="schedule" aria-live="polite">Choose a clinic and date to view available appointment times.</p>
+    <div class="field">
+      <label for="date">Preferred date</label>
+      <input id="date" type="date" required>
+    </div>
+    <div class="field">
+      <label for="time">Preferred time</label>
+      <select id="time" required disabled><option value="">Select a clinic and date first</option></select>
+    </div>
+    <div class="field">
+      <label for="patient-name">Patient name</label>
+      <input id="patient-name" type="text" maxlength="100" autocomplete="name" required>
+    </div>
+    <div class="field">
+      <label for="phone">Mobile number (India)</label>
+      <input id="phone" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel" placeholder="10-digit mobile number" required>
+    </div>
+    <section class="step full" aria-labelledby="otp-heading" <? if (appointmentTestMode) { ?>hidden<? } ?>>
+      <h2 id="otp-heading">Verify your mobile number</h2>
+      <p>We will send a one-time verification code by SMS. The code is used only to verify your appointment request.</p>
+      <div class="otp-row">
+        <div>
+          <label for="otp">Verification code</label>
+          <input id="otp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code">
+        </div>
+        <button class="secondary" id="send-otp" type="button">Send code</button>
+      </div>
+      <div class="otp-row" style="margin-top:10px">
+        <p class="status" id="otp-status" aria-live="polite">Mobile number not verified.</p>
+        <button id="verify-otp" type="button">Verify code</button>
+      </div>
+    </section>
+    <label class="consent full"><input id="consent" type="checkbox" required><span><? if (appointmentTestMode) { ?>For testing only, I consent to storing test appointment details in Google Sheets. OTP/SMS are disabled. Do not use real patient information.<? } else { ?>I consent to the clinic processing my name, mobile number and appointment details in Google Sheets. My mobile number will be shared with MSG91 to verify it by SMS. Do not include medical details in this form.<? } ?></span></label>
+    <button class="submit full" id="submit-request" type="submit">Submit appointment request</button>
+    <p class="status full" id="request-status" aria-live="polite"></p>
+  </form>
+  <p class="notice"><strong>Important:</strong> This creates an appointment request, not a confirmed booking. Please call 9610180297 for urgent appointment enquiries. For a medical emergency, contact local emergency services.</p>
+</main>
+<script>
+  const testMode = <?!= JSON.stringify(appointmentTestMode) ?>;
+  const locationField = document.getElementById('location');
+  const dateField = document.getElementById('date');
+  const timeField = document.getElementById('time');
+  const phoneField = document.getElementById('phone');
+  const otpField = document.getElementById('otp');
+  const otpStatus = document.getElementById('otp-status');
+  const schedule = document.getElementById('schedule');
+  const requestStatus = document.getElementById('request-status');
+  let challengeId = '';
+  let verifiedPhone = '';
+  let scheduleRequest = 0;
+
+  const todayParts = new Intl.DateTimeFormat('en', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).formatToParts(new Date()).reduce((parts, item) => {
+    if (item.type !== 'literal') parts[item.type] = item.value;
+    return parts;
+  }, {});
+  dateField.min = `${todayParts.year}-${todayParts.month}-${todayParts.day}`;
+
+  function showStatus(element, message, kind) {
+    element.textContent = message;
+    element.classList.toggle('error', kind === 'error');
+    element.classList.toggle('success', kind === 'success');
+  }
+
+  function setBusy(button, busy, label) {
+    if (!button.dataset.label) button.dataset.label = button.textContent;
+    button.disabled = busy;
+    button.textContent = busy ? label : button.dataset.label;
+  }
+
+  function refreshSchedule() {
+    const requestId = ++scheduleRequest;
+    timeField.innerHTML = '<option value="">Loading available times…</option>';
+    timeField.disabled = true;
+    if (!locationField.value || !dateField.value) {
+      timeField.innerHTML = '<option value="">Select a clinic and date first</option>';
+      schedule.textContent = 'Choose a clinic and date to view available appointment times.';
+      return;
+    }
+
+    google.script.run
+      .withSuccessHandler(result => {
+        if (requestId !== scheduleRequest) return;
+        schedule.textContent = result.message;
+        timeField.innerHTML = '<option value="">Select a preferred time</option>';
+        result.times.forEach(value => {
+          const option = document.createElement('option');
+          option.value = value;
+          option.textContent = value;
+          timeField.appendChild(option);
+        });
+        timeField.disabled = !result.available;
+      })
+      .withFailureHandler(error => {
+        if (requestId !== scheduleRequest) return;
+        timeField.innerHTML = '<option value="">Times unavailable</option>';
+        showStatus(schedule, error.message || 'Could not load consultation hours.', 'error');
+      })
+      .getAvailableTimes(locationField.value, dateField.value);
+  }
+
+  locationField.addEventListener('change', refreshSchedule);
+  dateField.addEventListener('change', refreshSchedule);
+  phoneField.addEventListener('input', () => {
+    verifiedPhone = '';
+    challengeId = '';
+    otpStatus.textContent = 'Mobile number not verified.';
+  });
+
+  document.getElementById('send-otp').addEventListener('click', event => {
+    const button = event.currentTarget;
+    setBusy(button, true, 'Sending…');
+    google.script.run
+      .withSuccessHandler(result => {
+        challengeId = result.challengeId;
+        verifiedPhone = '';
+        showStatus(otpStatus, result.message, 'success');
+        setBusy(button, false);
+      })
+      .withFailureHandler(error => {
+        showStatus(otpStatus, error.message || 'Could not send a verification code.', 'error');
+        setBusy(button, false);
+      })
+      .sendOtp(phoneField.value);
+  });
+
+  document.getElementById('verify-otp').addEventListener('click', event => {
+    const button = event.currentTarget;
+    if (!challengeId) {
+      showStatus(otpStatus, 'Send a verification code first.', 'error');
+      return;
+    }
+    setBusy(button, true, 'Checking…');
+    google.script.run
+      .withSuccessHandler(result => {
+        verifiedPhone = phoneField.value;
+        showStatus(otpStatus, result.message, 'success');
+        setBusy(button, false);
+      })
+      .withFailureHandler(error => {
+        showStatus(otpStatus, error.message || 'Could not verify this code.', 'error');
+        setBusy(button, false);
+      })
+      .verifyOtp(phoneField.value, otpField.value, challengeId);
+  });
+
+  document.getElementById('appointment-form').addEventListener('submit', event => {
+    event.preventDefault();
+    if (!testMode && verifiedPhone !== phoneField.value) {
+      showStatus(otpStatus, 'Verify this mobile number before submitting.', 'error');
+      return;
+    }
+    const button = document.getElementById('submit-request');
+    setBusy(button, true, 'Submitting…');
+    google.script.run
+      .withSuccessHandler(result => {
+        showStatus(requestStatus, `${result.message} Reference: ${result.requestId}`, 'success');
+        button.textContent = 'Request submitted';
+        document.getElementById('appointment-form').querySelectorAll('input, select, button').forEach(control => {
+          control.disabled = true;
+        });
+      })
+      .withFailureHandler(error => {
+        showStatus(requestStatus, error.message || 'Could not submit the request. Please call the clinic.', 'error');
+        setBusy(button, false);
+      })
+      .submitAppointment({
+        patientName: document.getElementById('patient-name').value,
+        phone: phoneField.value,
+        location: locationField.value,
+        date: dateField.value,
+        time: timeField.value,
+        consent: document.getElementById('consent').checked,
+        challengeId
+      });
+  });
+</script>
+</body>
+</html>
