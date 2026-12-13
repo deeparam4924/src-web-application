@@ -152,6 +152,20 @@
     el.textContent = new Date().getFullYear();
   });
 
+  const heroVideo = document.querySelector(".home-hero-video");
+  const heroVideoSource = heroVideo?.querySelector("source[data-src]");
+  if (heroVideo && heroVideoSource) {
+    const loadHeroVideo = () => {
+      if (!heroVideoSource.dataset.src) return;
+      heroVideoSource.src = heroVideoSource.dataset.src;
+      delete heroVideoSource.dataset.src;
+      heroVideo.load();
+    };
+
+    if (document.readyState === "complete") loadHeroVideo();
+    else window.addEventListener("load", loadHeroVideo, { once: true });
+  }
+
 })();
 
 (() => {
