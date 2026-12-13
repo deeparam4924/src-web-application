@@ -3206,3 +3206,104 @@ body .home-hero-actions .button-outline:hover {
 .cta-band::after {
   opacity: .92;
 }
+
+.home-hero::after,
+.page-hero::after,
+.home-expertise::after,
+.home-patient-stories::after,
+.home-why-choose::after,
+.cta-band::after {
+  right: auto;
+  left: -1%;
+  width: 102%;
+  transform-origin: center bottom;
+  animation: wave-drift 13s ease-in-out infinite alternate;
+}
+
+.home-hero-copy > * {
+  animation: hero-rise .72s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.home-hero-copy > :nth-child(2) { animation-delay: .08s; }
+.home-hero-copy > :nth-child(3) { animation-delay: .16s; }
+.home-hero-copy > :nth-child(4) { animation-delay: .24s; }
+.home-hero-copy > :nth-child(5) { animation-delay: .32s; }
+.home-hero-copy > :nth-child(6) { animation-delay: .4s; }
+.home-hero-copy > :nth-child(7) { animation-delay: .48s; }
+
+.home-hero-visual {
+  animation: hero-rise .9s .16s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.service-card > img,
+.gallery-card img {
+  transition: transform .65s cubic-bezier(.2, .7, .2, 1);
+}
+
+@media (hover: hover) {
+  .service-card:hover > img,
+  .gallery-card:hover img {
+    transform: scale(1.045);
+  }
+}
+
+.nav-dropdown.is-open .nav-submenu {
+  animation: submenu-enter .24s ease-out both;
+}
+
+@keyframes wave-drift {
+  from { transform: translate3d(-.45%, 0, 0) scaleY(.96); }
+  to { transform: translate3d(.45%, 0, 0) scaleY(1.04); }
+}
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes submenu-enter {
+  from { opacity: 0; transform: translateY(-7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero::after,
+  .page-hero::after,
+  .home-expertise::after,
+  .home-patient-stories::after,
+  .home-why-choose::after,
+  .cta-band::after,
+  .home-hero-copy > *,
+  .home-hero-visual,
+  .nav-dropdown.is-open .nav-submenu {
+    animation: none !important;
+  }
+
+  .service-card > img,
+  .gallery-card img {
+    transition: none;
+  }
+}
+
+.reveal-on-scroll {
+  filter: blur(5px);
+  transition:
+    opacity .68s ease,
+    translate .72s cubic-bezier(.2, .7, .2, 1),
+    filter .68s ease;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-on-scroll.is-visible {
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll,
+  .reveal-on-scroll.is-visible {
+    filter: none;
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+}

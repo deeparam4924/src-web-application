@@ -305,28 +305,79 @@
 (() => {
   if (!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const targets = document.querySelectorAll(
-    "main .page-hero, main .section, main .cta-band, main article, main figure, main .detail-row, main .form-panel, main .appointment-form, main .map-placeholder"
-  );
-  if (!targets.length) return;
-
+  const revealSelector = [
+    "main .page-hero",
+    "main .section",
+    "main .cta-band",
+    "main article",
+    "main article > *",
+    "main figure",
+    "main figure > *",
+    "main .detail-row",
+    "main .form-panel",
+    "main .appointment-form",
+    "main .map-placeholder",
+    "main .page-hero .container > *",
+    "main .section-heading > *",
+    "main .home-about-copy > *",
+    "main .home-hospital-copy > *",
+    "main .home-patient-stories-inner > *",
+    "main .service-detail-copy > *",
+    "main .service-card-body > *",
+    "main .approach-grid > *",
+    "main .expertise-grid > *",
+    "main .home-credential-cards > *",
+    "main .home-why-grid > *",
+    "main .home-symptom-groups > *",
+    "main .gallery-grid > *",
+    "main .patient-story-videos > *",
+    "main .home-clinic-grid > *",
+    "main .info-card > *",
+    "main .card > *",
+    "main .faq-list details > *"
+  ].join(", ");
   const siblingCounts = new Map();
+  const observedTargets = new WeakSet();
   const observer = new IntersectionObserver((entries, currentObserver) => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
       entry.target.classList.add("is-visible");
       currentObserver.unobserve(entry.target);
     });
-  }, { threshold: 0.12, rootMargin: "0px 0px -32px 0px" });
+  }, { threshold: 0.04, rootMargin: "0px 0px -32px 0px" });
 
-  targets.forEach(target => {
-    const parent = target.parentElement;
-    const siblingIndex = siblingCounts.get(parent) || 0;
-    siblingCounts.set(parent, siblingIndex + 1);
-    target.style.setProperty("--reveal-delay", `${Math.min(siblingIndex, 4) * 70}ms`);
-    target.classList.add("reveal-on-scroll");
-    observer.observe(target);
-  });
+  const observeTargets = root => {
+    const targets = [];
+    if (root instanceof Element && root.matches(revealSelector)) targets.push(root);
+    if (typeof root.querySelectorAll === "function") {
+      targets.push(...root.querySelectorAll(revealSelector));
+    }
+
+    targets.forEach(target => {
+      if (observedTargets.has(target)) return;
+      observedTargets.add(target);
+
+      const parent = target.parentElement;
+      const siblingIndex = siblingCounts.get(parent) || 0;
+      siblingCounts.set(parent, siblingIndex + 1);
+      target.style.setProperty("--reveal-delay", `${Math.min(siblingIndex, 4) * 70}ms`);
+      target.classList.add("reveal-on-scroll");
+      observer.observe(target);
+    });
+  };
+
+  observeTargets(document);
+  const main = document.querySelector("main");
+  if (main) {
+    const contentObserver = new MutationObserver(records => {
+      records.forEach(record => {
+        record.addedNodes.forEach(node => {
+          if (node instanceof Element) observeTargets(node);
+        });
+      });
+    });
+    contentObserver.observe(main, { childList: true, subtree: true });
+  }
 })();
 
 (() => {
