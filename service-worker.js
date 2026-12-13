@@ -1,4 +1,4 @@
-const CACHE_NAME = "drsr-site-assets-v1";
+const CACHE_NAME = "drsr-site-assets-v2";
 const CACHEABLE_ASSETS = new Set(
   [
     "assets/styles.min.css",

@@ -462,7 +462,7 @@
       button.setAttribute("aria-pressed", "false");
       image.src = item.src;
       image.alt = "";
-      image.loading = "lazy";
+      image.loading = "eager";
       image.decoding = "async";
       button.append(image);
       button.addEventListener("click", () => {
@@ -531,7 +531,7 @@
         const image = makeElement("img");
         image.src = item.src;
         image.alt = item.alt;
-        image.loading = "lazy";
+        image.loading = "eager";
         image.decoding = "async";
         trigger.append(image);
         card.append(trigger);
