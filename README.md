@@ -16,6 +16,8 @@ A responsive multi-page HTML/CSS/JavaScript website for Dr. Shankara Ram Choudha
 - `assets/favicon.svg` — navy-and-teal browser tab icon
 - `assets/styles.css` — responsive navy-and-white styling
 - `assets/script.js` — mobile navigation, service submenu, scroll-reveal animations, automatic treatment carousel, social profile links, footer year and appointment portal link
+- `partials/site-footer.html` — shared footer source included in every static page at build time
+- `scripts/build_site.py` — assembles the deployable static site and injects the shared footer
 - `assets/home.mp4` — homepage video, muted autoplay, continuous loop and controls
 - `assets/paras-hospital-udaipur.jpg` — hospital image in the homepage Hospital Affiliation section
 - The shared footer uses a lazy-loaded map for Dr. Choudhary's Udaipur listing.
@@ -24,8 +26,11 @@ A responsive multi-page HTML/CSS/JavaScript website for Dr. Shankara Ram Choudha
 - `google-apps-script/` — server-side appointment portal source
 
 ## Run locally
-Run a local static server from this folder:
-`python3 -m http.server 8000 --bind 0.0.0.0`
+Build the static site, then serve the generated folder:
+`python3 scripts/build_site.py`
+`python3 -m http.server 8000 --bind 0.0.0.0 --directory _site`
+
+Edit `partials/site-footer.html` to update the shared footer. The build replaces each page's existing footer with this partial before publishing.
 
 On this Mac, open `http://localhost:8000`. To preview it on a phone or another device connected to the same Wi-Fi, find this Mac's local IP with `ipconfig getifaddr en0`, then open `http://<Mac-IP>:8000` on that device (for example, `http://192.168.1.25:8000`). Keep the server running and allow incoming connections if macOS Firewall prompts you. This only shares the site on your local network; it does not publish it to the public internet.
 
@@ -44,10 +49,10 @@ Push the site files to the `main` branch of `deeparam4924/src-web-application`, 
 GitHub Pages serves the static website only. The Google Apps Script appointment portal must be configured and deployed separately; online appointment requests remain unavailable until then.
 
 ## Before publishing
-1. Verify the supplied qualification and hospital details. Confirm exact hospital addresses and clinic email (not yet provided). The clinic phone is 9610180297.
+1. Verify the supplied qualification and hospital details. Confirm exact hospital addresses and clinic email (not yet provided). The Udaipur clinic phone is 9998216097; Bhinmal and Sanchore visits use 9610180297.
 2. Confirm that all patient, clinical-case, staff and doctor photos/videos have permission for public display; remove anything without documented authorization and check media metadata for private details. Verify the map destinations.
 3. Update the telephone and WhatsApp URLs in `contact.html`.
-4. Clinic phone is 9610180297 and is linked for tap-to-call. The basic contact enquiry form does not send or store data. Real appointment submissions use the separate Apps Script portal only after it has been configured and deployed.
+4. Udaipur calls and WhatsApp messages use 9998216097; Bhinmal and Sanchore calls and WhatsApp messages use 9610180297. The basic contact enquiry form does not send or store data. Real appointment submissions use the separate Apps Script portal only after it has been configured and deployed.
 5. Review the Google Apps Script deployment and privacy requirements below before enabling online requests.
 6. Review all medical claims and listed conditions with the surgeon. The content is general information and is not a substitute for individual medical advice.
 7. Check local professional advertising rules and applicable medical registration/disclaimer requirements before launch.
@@ -89,7 +94,7 @@ To configure it:
 
 For a private Sheet-write test without sending OTPs, set `APPOINTMENT_SHEET_ID` to the ID of your existing spreadsheet and `APPOINTMENT_TEST_MODE` to `true` in Script Properties, then run `initializeAppointmentSheet_`. Deploy a separate test web app with access set to **Only myself**. The test form hides OTP controls and writes rows marked `TEST-REQ` / `TEST REQUEST — NOT CONFIRMED`. Never use test mode on a deployment accessible to anyone. After testing, remove or set `APPOINTMENT_TEST_MODE` to `false`; configure MSG91 before making the production deployment public.
 
-This repository cannot sign in to the supplied Google account, create or share a Sheet, register MSG91, send live OTPs, or deploy the service. Until those account-side steps are completed, the website directs visitors to call `9610180297`; no demo OTP is accepted and no live booking is claimed.
+This repository cannot sign in to the supplied Google account, create or share a Sheet, register MSG91, send live OTPs, or deploy the service. Until those account-side steps are completed, the website directs visitors to call or message the clinic using its location-specific contact options; no demo OTP is accepted and no live booking is claimed.
 
 
 ## Reference-inspired homepage update

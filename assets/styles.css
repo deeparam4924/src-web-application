@@ -119,8 +119,9 @@ h3 { font-size: 20px; margin-bottom: 12px; }
 .footer-social-links a[data-social-profile="Instagram"] .social-icon-dot { fill: currentColor; }
 .footer-map { min-width: 0; }
 .footer-map-frame { width: 100%; aspect-ratio: 16 / 10; margin-top: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); border-radius: 16px; background: rgba(255,255,255,.08); }
-.footer-map iframe { display: block; width: 100%; height: 100%; border: 0; }
+.footer-map-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
 .footer-bottom { border-top: 1px solid rgba(255,255,255,.12); color: #aebfcd; font-size: 11px; }
+.footer-bottom a { color: inherit; text-underline-offset: 2px; }
 .footer-bottom-inner { display: flex; justify-content: space-between; gap: 20px; padding-block: 16px; }
 .footer-bottom p { margin: 0; }
 .page-hero { padding: 78px 0 72px; background: linear-gradient(115deg, #f1f7fa, #fff 72%); border-bottom: 1px solid var(--line); }
@@ -166,6 +167,13 @@ h3 { font-size: 20px; margin-bottom: 12px; }
 .map-label { position: absolute; left: 22px; bottom: 22px; right: 22px; background: white; border-radius: 13px; padding: 16px 18px; box-shadow: var(--shadow); }
 .map-label strong, .map-label span { display: block; } .map-label strong { font-size: 13px; } .map-label span { color: var(--muted); font-size: 11px; margin-top: 3px; }
 .contact-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(35px, 7vw, 80px); align-items: start; }
+.contact-location-feature { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 48px); align-items: center; margin-bottom: 20px; }
+.contact-visiting-grid { margin-top: 20px; }
+.contact-visiting-grid .info-card { display: flex; flex-direction: column; padding: 22px; }
+.contact-visiting-grid .button-row { flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 18px; }
+.contact-visiting-grid .button { padding: 12px 14px; font-size: 12px; }
+.contact-location-feature .contact-hospital-map { margin-top: 0; }
+.contact-hospital-map { border-color: var(--line); background: #e8f0f1; }
 .contact-info > p:not(.eyebrow) { color: var(--muted); font-size: 14px; }
 .contact-method { margin: 25px 0; }
 .contact-method .arrow-link { margin-top: 7px; }
@@ -216,7 +224,7 @@ textarea { resize: vertical; }
   .footer-links { gap: 12px; }
   .footer-bottom-inner { flex-direction: column; gap: 8px; }
   .page-hero { padding: 57px 0 50px; }
-  .profile-layout, .condition-layout, .clinic-grid, .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+  .profile-layout, .condition-layout, .clinic-grid, .contact-grid, .contact-location-feature { grid-template-columns: 1fr; gap: 32px; }
   .profile-placeholder { min-height: 280px; }
   .condition-nav { position: static; display: flex; flex-direction: row; flex-wrap: wrap; gap: 12px 18px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
   .condition-nav .eyebrow { width: 100%; }

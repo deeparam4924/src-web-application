@@ -291,7 +291,7 @@
   const url = window.APPOINTMENT_PORTAL_URL;
   if (!link || !status || !url) return;
   if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(url)) {
-    status.textContent = "The appointment portal URL is not valid yet. Please call 9610180297 to enquire.";
+    status.textContent = "The appointment portal URL is not valid yet. Please call the Udaipur clinic to enquire.";
     return;
   }
   link.href = url;
