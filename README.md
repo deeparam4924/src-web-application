@@ -14,8 +14,10 @@ A responsive multi-page HTML/CSS/JavaScript website for Dr. Shankara Ram Choudha
 - `clinic.html` — locations and visiting schedules
 - `contact.html` — contact options and appointment portal link
 - `assets/favicon.svg` — navy-and-teal browser tab icon
-- `assets/styles.css` — responsive navy-and-white styling
+- `assets/styles.css` — readable responsive stylesheet source, minified for deployment
+- `assets/fonts/` — self-hosted Manrope WOFF2 subsets and OFL license
 - `assets/script.js` — mobile navigation, service submenu, scroll-reveal animations, automatic treatment carousel, social profile links, footer year and appointment portal link
+- `service-worker.js` — caches the stylesheet, script and local fonts for repeat visits; video and page content are not cached
 - `partials/site-footer.html` — shared footer source included in every static page at build time
 - `scripts/build_site.py` — assembles the deployable static site and injects the shared footer
 - `assets/home.mp4` — optimized 5 MB, 480p homepage and featured video, muted autoplay
@@ -27,10 +29,12 @@ A responsive multi-page HTML/CSS/JavaScript website for Dr. Shankara Ram Choudha
 
 ## Run locally
 Build the static site, then serve the generated folder:
+`python3 -m pip install -r scripts/requirements-build.txt`
 `python3 scripts/build_site.py`
 `python3 -m http.server 8000 --bind 0.0.0.0 --directory _site`
 
 Edit `partials/site-footer.html` to update the shared footer. The build replaces each page's existing footer with this partial before publishing.
+The deployment build writes `assets/styles.min.css` and points the generated pages to it. GitHub Pages controls HTTP cache headers; the service worker provides a stale-while-revalidate cache for the small, static CSS, JavaScript and font assets.
 
 On this Mac, open `http://localhost:8000`. To preview it on a phone or another device connected to the same Wi-Fi, find this Mac's local IP with `ipconfig getifaddr en0`, then open `http://<Mac-IP>:8000` on that device (for example, `http://192.168.1.25:8000`). Keep the server running and allow incoming connections if macOS Firewall prompts you. This only shares the site on your local network; it does not publish it to the public internet.
 

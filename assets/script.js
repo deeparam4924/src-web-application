@@ -160,6 +160,9 @@
       heroVideoSource.src = heroVideoSource.dataset.src;
       delete heroVideoSource.dataset.src;
       heroVideo.load();
+      heroVideo.play().catch(error => {
+        console.error("Could not autoplay the homepage video.", error);
+      });
     };
     const loadAfterFirstPaint = () => {
       requestAnimationFrame(() => requestAnimationFrame(loadHeroVideo));
@@ -572,6 +575,9 @@
             deferredSource.src = deferredSource.dataset.src;
             delete deferredSource.dataset.src;
             video.load();
+            video.play().catch(error => {
+              console.error("Could not autoplay the featured video.", error);
+            });
           }
           mediaObserver.unobserve(video);
         });
@@ -676,4 +682,11 @@
       if (videoRoot) videoRoot.replaceChildren(makeElement("p", "gallery-load-error", message));
       if (featuredVideoRoot) featuredVideoRoot.replaceChildren(makeElement("p", "gallery-load-error", message));
     });
+})();
+
+(() => {
+  if (!("serviceWorker" in navigator)) return;
+  navigator.serviceWorker.register("service-worker.js").catch(error => {
+    console.error("Service worker registration failed.", error);
+  });
 })();
