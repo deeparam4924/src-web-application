@@ -1,0 +1,326 @@
+{
+  "images": [
+    {
+      "title": "Clinical Cases",
+      "items": [
+        {
+          "src": "assets/images/clinical_cases/cc_1.jpeg",
+          "number": 1,
+          "title": "Clinical Cases 1",
+          "alt": "Clinical Cases photo 1",
+          "filterCategory": "surgery"
+        },
+        {
+          "src": "assets/images/clinical_cases/cc_2.jpeg",
+          "number": 2,
+          "title": "Clinical Cases 2",
+          "alt": "Clinical Cases photo 2",
+          "filterCategory": "surgery"
+        },
+        {
+          "src": "assets/images/clinical_cases/cc_3.jpeg",
+          "number": 3,
+          "title": "Clinical Cases 3",
+          "alt": "Clinical Cases photo 3",
+          "filterCategory": "surgery"
+        },
+        {
+          "src": "assets/images/clinical_cases/cc_4.jpeg",
+          "number": 4,
+          "title": "Clinical Cases 4",
+          "alt": "Clinical Cases photo 4",
+          "filterCategory": "surgery"
+        },
+        {
+          "src": "assets/images/clinical_cases/cc_5.jpeg",
+          "number": 5,
+          "title": "Clinical Cases 5",
+          "alt": "Clinical Cases photo 5",
+          "filterCategory": "surgery"
+        },
+        {
+          "src": "assets/images/clinical_cases/cc_6.jpeg",
+          "number": 6,
+          "title": "Clinical Cases 6",
+          "alt": "Clinical Cases photo 6",
+          "filterCategory": "surgery"
+        },
+        {
+          "src": "assets/images/clinical_cases/cc_7.jpeg",
+          "number": 7,
+          "title": "Clinical Cases 7",
+          "alt": "Clinical Cases photo 7",
+          "filterCategory": "surgery"
+        },
+        {
+          "src": "assets/images/clinical_cases/cc_8.jpeg",
+          "number": 8,
+          "title": "Clinical Cases 8",
+          "alt": "Clinical Cases photo 8",
+          "filterCategory": "surgery"
+        },
+        {
+          "src": "assets/images/clinical_cases/cc_9.jpeg",
+          "number": 9,
+          "title": "Clinical Cases 9",
+          "alt": "Clinical Cases photo 9",
+          "filterCategory": "surgery"
+        },
+        {
+          "src": "assets/images/clinical_cases/cc_10.jpeg",
+          "number": 10,
+          "title": "Clinical Cases 10",
+          "alt": "Clinical Cases photo 10",
+          "filterCategory": "surgery"
+        },
+        {
+          "src": "assets/images/clinical_cases/cc_11.jpeg",
+          "number": 11,
+          "title": "Clinical Cases 11",
+          "alt": "Clinical Cases photo 11",
+          "filterCategory": "surgery"
+        },
+        {
+          "src": "assets/images/clinical_cases/cc_12.jpeg",
+          "number": 12,
+          "title": "Clinical Cases 12",
+          "alt": "Clinical Cases photo 12",
+          "filterCategory": "surgery"
+        }
+      ]
+    },
+    {
+      "title": "News Paper",
+      "items": [
+        {
+          "src": "assets/images/news_paper/np_1.jpeg",
+          "number": 13,
+          "title": "News Paper 1",
+          "alt": "News Paper photo 1",
+          "filterCategory": "events"
+        },
+        {
+          "src": "assets/images/news_paper/np_2.jpeg",
+          "number": 14,
+          "title": "News Paper 2",
+          "alt": "News Paper photo 2",
+          "filterCategory": "events"
+        },
+        {
+          "src": "assets/images/news_paper/np_3.jpeg",
+          "number": 15,
+          "title": "News Paper 3",
+          "alt": "News Paper photo 3",
+          "filterCategory": "events"
+        },
+        {
+          "src": "assets/images/news_paper/np_4.jpeg",
+          "number": 16,
+          "title": "News Paper 4",
+          "alt": "News Paper photo 4",
+          "filterCategory": "events"
+        },
+        {
+          "src": "assets/images/news_paper/np_5.jpeg",
+          "number": 17,
+          "title": "News Paper 5",
+          "alt": "News Paper photo 5",
+          "filterCategory": "events"
+        },
+        {
+          "src": "assets/images/news_paper/np_6.jpeg",
+          "number": 18,
+          "title": "News Paper 6",
+          "alt": "News Paper photo 6",
+          "filterCategory": "events"
+        },
+        {
+          "src": "assets/images/news_paper/np_7.jpeg",
+          "number": 19,
+          "title": "News Paper 7",
+          "alt": "News Paper photo 7",
+          "filterCategory": "events"
+        },
+        {
+          "src": "assets/images/news_paper/np_8.jpeg",
+          "number": 20,
+          "title": "News Paper 8",
+          "alt": "News Paper photo 8",
+          "filterCategory": "events"
+        }
+      ]
+    },
+    {
+      "title": "Awards",
+      "items": [
+        {
+          "src": "assets/images/awards/a_1.jpeg",
+          "number": 21,
+          "title": "Awards 1",
+          "alt": "Awards photo 1",
+          "filterCategory": "awards"
+        },
+        {
+          "src": "assets/images/awards/a_2.jpeg",
+          "number": 22,
+          "title": "Awards 2",
+          "alt": "Awards photo 2",
+          "filterCategory": "awards"
+        },
+        {
+          "src": "assets/images/awards/a_3.jpeg",
+          "number": 23,
+          "title": "Awards 3",
+          "alt": "Awards photo 3",
+          "filterCategory": "awards"
+        },
+        {
+          "src": "assets/images/awards/a_4.jpeg",
+          "number": 24,
+          "title": "Awards 4",
+          "alt": "Awards photo 4",
+          "filterCategory": "awards"
+        },
+        {
+          "src": "assets/images/awards/a_5.jpeg",
+          "number": 25,
+          "title": "Awards 5",
+          "alt": "Awards photo 5",
+          "filterCategory": "awards"
+        },
+        {
+          "src": "assets/images/awards/a_6.jpeg",
+          "number": 26,
+          "title": "Awards 6",
+          "alt": "Awards photo 6",
+          "filterCategory": "awards"
+        }
+      ]
+    },
+    {
+      "title": "Shankar",
+      "items": [
+        {
+          "src": "assets/images/shankar/s_1.jpeg",
+          "number": 27,
+          "title": "Shankar 1",
+          "alt": "Shankar photo 1",
+          "filterCategory": "hospital"
+        },
+        {
+          "src": "assets/images/shankar/s_2.png",
+          "number": 28,
+          "title": "Shankar 2",
+          "alt": "Shankar photo 2",
+          "filterCategory": "hospital"
+        },
+        {
+          "src": "assets/images/shankar/s_3.jpeg",
+          "number": 29,
+          "title": "Shankar 3",
+          "alt": "Shankar photo 3",
+          "filterCategory": "hospital"
+        }
+      ]
+    },
+    {
+      "title": "Consulting",
+      "items": [
+        {
+          "src": "assets/images/consulting/c_1.jpeg",
+          "number": 30,
+          "title": "Consulting 1",
+          "alt": "Consulting photo 1",
+          "filterCategory": "patients"
+        }
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "title": "Videos",
+      "items": [
+        {
+          "src": "assets/videos/v_1.mp4",
+          "number": 1,
+          "title": "Video 1",
+          "alt": "Video 1",
+          "type": "video/mp4",
+          "poster": "assets/images/video_preview/v_1.jpg"
+        },
+        {
+          "src": "assets/videos/v_2.mp4",
+          "number": 2,
+          "title": "Video 2",
+          "alt": "Video 2",
+          "type": "video/mp4",
+          "poster": "assets/images/video_preview/v_2.jpg"
+        },
+        {
+          "src": "assets/videos/v_3.mp4",
+          "number": 3,
+          "title": "Video 3",
+          "alt": "Video 3",
+          "type": "video/mp4",
+          "poster": "assets/images/video_preview/v_3.jpg"
+        },
+        {
+          "src": "assets/videos/v_4.mp4",
+          "number": 4,
+          "title": "Video 4",
+          "alt": "Video 4",
+          "type": "video/mp4",
+          "poster": "assets/images/video_preview/v_4.jpg"
+        },
+        {
+          "src": "assets/videos/vp_4.mp4",
+          "number": 5,
+          "title": "Video 5",
+          "alt": "Video 5",
+          "type": "video/mp4",
+          "poster": "assets/images/video_preview/vp_4.jpg"
+        },
+        {
+          "src": "assets/videos/v_5.mp4",
+          "number": 6,
+          "title": "Video 6",
+          "alt": "Video 6",
+          "type": "video/mp4",
+          "poster": "assets/images/video_preview/v_5.jpg"
+        },
+        {
+          "src": "assets/videos/v_6.mp4",
+          "number": 7,
+          "title": "Video 7",
+          "alt": "Video 7",
+          "type": "video/mp4",
+          "poster": "assets/images/video_preview/v_6.jpg"
+        },
+        {
+          "src": "assets/videos/v_7.mp4",
+          "number": 8,
+          "title": "Video 8",
+          "alt": "Video 8",
+          "type": "video/mp4",
+          "poster": "assets/images/video_preview/v_7.jpg"
+        },
+        {
+          "src": "assets/videos/v_8.mp4",
+          "number": 9,
+          "title": "Video 9",
+          "alt": "Video 9",
+          "type": "video/mp4",
+          "poster": "assets/images/video_preview/v_8.jpg"
+        },
+        {
+          "src": "assets/videos/v_9.mp4",
+          "number": 10,
+          "title": "Video 10",
+          "alt": "Video 10",
+          "type": "video/mp4",
+          "poster": "assets/images/video_preview/v_9.jpg"
+        }
+      ]
+    }
+  ]
+}

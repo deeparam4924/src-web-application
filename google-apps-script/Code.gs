@@ -24,23 +24,28 @@ function isAppointmentTestMode_() {
 }
 
 function initializeAppointmentSheet_() {
-  const spreadsheetId =
-    '1x7ke_V-4Pd9CTFOvyRAJkzIli7VOwL-8QqksV-eBopc';
-
   const properties = PropertiesService.getScriptProperties();
+  let spreadsheetId = properties.getProperty('APPOINTMENT_SHEET_ID');
+  let spreadsheet;
 
-  // Connect to your existing Google Sheet
-  properties.setProperty(
-    'APPOINTMENT_SHEET_ID',
-    spreadsheetId
-  );
-
-  const spreadsheet = SpreadsheetApp.openById(spreadsheetId);
+  if (spreadsheetId) {
+    spreadsheet = SpreadsheetApp.openById(spreadsheetId);
+  } else {
+    spreadsheet = SpreadsheetApp.create('Dr. S. R. Choudhary appointment requests');
+    spreadsheetId = spreadsheet.getId();
+    properties.setProperty('APPOINTMENT_SHEET_ID', spreadsheetId);
+  }
 
   let sheet = spreadsheet.getSheetByName('Appointment requests');
 
   if (!sheet) {
-    sheet = spreadsheet.insertSheet('Appointment requests');
+    const sheets = spreadsheet.getSheets();
+    sheet = sheets.length === 1 && sheets[0].getLastRow() === 0
+      ? sheets[0]
+      : spreadsheet.insertSheet('Appointment requests');
+    if (sheet.getName() !== 'Appointment requests') {
+      sheet.setName('Appointment requests');
+    }
   }
 
   if (sheet.getLastRow() === 0) {

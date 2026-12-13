@@ -7,16 +7,18 @@ A responsive multi-page HTML/CSS/JavaScript website for Dr. Shankara Ram Choudha
 - `about.html` — doctor profile and credentials
 - `services.html` — service directory
 - Individual service pages: `brain-tumor-surgery.html`, `minimally-invasive-spine-surgery.html`, `endoscopic-spine-surgery.html`, `stroke-management.html`, `trauma-emergency-neurosurgery.html`, `spine-fixation-decompression.html`, `chronic-back-pain-treatment.html`, `peripheral-nerve-surgery.html` and `ube-spine-surgery.html`
-- `gallery.html` — photos, videos and patient education articles
+- `photos.html` — category-filtered photo grid and full-size viewer
+- `videos.html` — featured video and preview grid with manual playback
+- `blog.html` — general patient education articles
 - `conditions.html` — conditions and care information
 - `clinic.html` — locations and visiting schedules
 - `contact.html` — contact options and appointment portal link
 - `assets/favicon.svg` — navy-and-teal browser tab icon
 - `assets/styles.css` — responsive navy-and-white styling
 - `assets/script.js` — mobile navigation, service submenu, scroll-reveal animations, automatic treatment carousel, social profile links, footer year and appointment portal link
-- `assets/home-hero-video.mp4` — user-authorized homepage video, muted autoplay, continuous loop and controls
+- `assets/home.mp4` — homepage video, muted autoplay, continuous loop and controls
 - `assets/paras-hospital-udaipur.jpg` — hospital image in the homepage Hospital Affiliation section
-- The shared footer uses a lazy-loaded map for Paras Hospital, Udaipur.
+- The shared footer uses a lazy-loaded map for Dr. Choudhary's Udaipur listing.
 - `assets/symptom-*.png` — supplied illustrations used in the homepage symptom guide and service cards
 - `assets/treatment-*.png` — supplied illustrations for brain tumor, spine surgery, stroke, trauma, back pain and peripheral nerve treatment cards
 - `google-apps-script/` — server-side appointment portal source
@@ -27,6 +29,15 @@ Run a local static server from this folder:
 
 On this Mac, open `http://localhost:8000`. To preview it on a phone or another device connected to the same Wi-Fi, find this Mac's local IP with `ipconfig getifaddr en0`, then open `http://<Mac-IP>:8000` on that device (for example, `http://192.168.1.25:8000`). Keep the server running and allow incoming connections if macOS Firewall prompts you. This only shares the site on your local network; it does not publish it to the public internet.
 
+## Gallery media uploads
+The gallery is built from `assets/gallery-manifest.json`, which is generated from numbered media files:
+- Photos appear in a grid with filters for All, Hospital, Surgery, Events, Awards and Patients. Clicking a photo opens a full-size preview.
+- Current photo folder filters are: `shankar` → Hospital, `clinical_cases` → Surgery, `news_paper` → Events, `awards` → Awards and `consulting` → Patients.
+- Put photos in these category folders under `assets/images/`, such as `assets/images/clinical_cases/cc_13.jpeg`. Numbered filenames must end in an underscore and number (for example, `cc_13.jpeg`, `np_9.png`, or `event_2.webp`).
+- Put videos in `assets/videos/`, optionally inside category folders, using the same numbered filename pattern (for example, `v_7.mp4` or `education/lesson_1.mp4`). The Videos page features `assets/home.mp4`, which autoplays muted and loops with controls; gallery videos play on demand.
+- Add video posters with the same filename stem as the video, such as `assets/images/video_preview/v_7.jpg` for `assets/videos/v_7.mp4`. For videos in a category folder, mirror that folder under `assets/images/video_preview/`. The homepage clip uses `assets/images/video_preview/home.jpg`.
+- After adding or renaming media locally, regenerate the manifest with `python3 scripts/generate_gallery_manifest.py`. On pushes to `main`, the Gallery Manifest workflow regenerates and commits it automatically; GitHub Actions must be enabled with repository workflow permissions set to read and write contents.
+
 ## Publish with GitHub Pages
 Push the site files to the `main` branch of `deeparam4924/src-web-application`, then open the repository's **Settings → Pages** and select **Deploy from a branch**, `main`, and `/(root)`. After GitHub finishes publishing, the site URL will be `https://deeparam4924.github.io/src-web-application/`.
 
@@ -34,7 +45,7 @@ GitHub Pages serves the static website only. The Google Apps Script appointment 
 
 ## Before publishing
 1. Verify the supplied qualification and hospital details. Confirm exact hospital addresses and clinic email (not yet provided). The clinic phone is 9610180297.
-2. Confirm the homepage video and About-page portrait remain authorized for use; verify the clinic map points to the correct Paras Hospital location.
+2. Confirm that all patient, clinical-case, staff and doctor photos/videos have permission for public display; remove anything without documented authorization and check media metadata for private details. Verify the map destinations.
 3. Update the telephone and WhatsApp URLs in `contact.html`.
 4. Clinic phone is 9610180297 and is linked for tap-to-call. The basic contact enquiry form does not send or store data. Real appointment submissions use the separate Apps Script portal only after it has been configured and deployed.
 5. Review the Google Apps Script deployment and privacy requirements below before enabling online requests.
@@ -52,12 +63,12 @@ No build step or framework is required.
 Confirm all dates and times with the respective hospitals before patients travel.
 
 
-Doctor portrait: `assets/dr-shankara-ram-choudhary.png` is used on the About page and homepage profile section. Replace it only with an approved updated portrait if needed.
+Doctor portraits: `assets/s_1.jpeg` is used on the homepage and `assets/images/shankar/s_1.jpeg` on the About page. Replace them only with approved updated portraits.
 
 
-Design update: refined typography, deep navy/teal palette, soft gradients, elevated cards and accessible focus states. The homepage now presents the doctor profile, qualifications, fellowship and academic contributions, three expertise areas, nine service links, a symptom guide, Paras Hospital affiliation and a three-question FAQ preview. All nine FAQs are available on `faq.html`, linked from the Q&A navigation. The shared responsive footer includes doctor information, quick links, phone and social links, and a lazy-loaded Paras Hospital map. The patient-stories section is an honest empty state; no fictional testimonials or recovery claims are displayed.
+Design update: refined typography, deep navy/teal palette, soft gradients, elevated cards and accessible focus states. The homepage now presents the doctor profile, qualifications, fellowship and academic contributions, three expertise areas, nine service links, a symptom guide, Paras Hospital affiliation and a three-question FAQ preview. All nine FAQs are available on `faq.html`, linked from the Q&A navigation. The shared responsive footer includes doctor information, quick links, phone and social links, and a lazy-loaded map for Dr. Choudhary's Udaipur listing. The patient-stories section is an honest empty state; no fictional testimonials or recovery claims are displayed.
 
-Homepage video: `assets/home-hero-video.mp4` is a user-authorized clip sourced from `https://dratmaranjandash.com/assets/images/site/dr-atmaranjan-hero-video.mp4`. It starts muted, loops continuously and retains playback controls.
+Homepage video: `assets/home.mp4` is the current homepage clip. It starts muted, loops continuously and retains playback controls.
 
 
 Appointment schedule: Paras Hospital appointments are arranged by request; Bhupendra Multispeciality Hospital, Bhinmal is the second Saturday of each month, 10:00 AM–12:00 PM; Bhinmal Hospital is the second Saturday of each month, 12:00 PM–2:00 PM; Shims Hospital, Sanchore is the second Sunday of each month, 10:00 AM–2:00 PM. Requested slots are not confirmed until the clinic contacts the patient.
@@ -82,7 +93,7 @@ This repository cannot sign in to the supplied Google account, create or share a
 
 
 ## Reference-inspired homepage update
-The homepage includes a symptom-based navigation area and FAQ section inspired by common patient-friendly patterns on the reference website Dr. Atmaranjan Dash. This is an original implementation using Dr. Choudhary's existing brand and verified details, not a copy of the reference site's branding or claims. Medical topics are general navigation only; emergency guidance directs patients to local emergency services.
+This is an original implementation using Dr. Choudhary's existing brand and verified details, not a copy of the reference site's branding or claims. Medical topics are general navigation only; emergency guidance directs patients to local emergency services.
 
 
 ## Visual direction update

@@ -1,0 +1,33 @@
+name: Update gallery media manifest
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "assets/images/**"
+      - "assets/videos/**"
+      - "scripts/generate_gallery_manifest.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate gallery manifest
+        run: python3 scripts/generate_gallery_manifest.py
+      - name: Commit manifest changes
+        run: |
+          if git diff --quiet -- assets/gallery-manifest.json; then
+            echo "Gallery manifest is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/gallery-manifest.json
+          git commit -m "Update gallery media manifest"
+          git push
