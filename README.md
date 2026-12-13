@@ -73,7 +73,7 @@ Doctor portraits: `assets/s_1.jpeg` is used on the homepage and `assets/images/s
 
 Design update: refined typography, deep navy/teal palette, soft gradients, elevated cards and accessible focus states. The homepage now presents the doctor profile, qualifications, fellowship and academic contributions, three expertise areas, nine service links, a symptom guide, Paras Hospital affiliation and a three-question FAQ preview. All nine FAQs are available on `faq.html`, linked from the Q&A navigation. The shared responsive footer includes doctor information, quick links, phone and social links, and a lazy-loaded map for Dr. Choudhary's Udaipur listing. The patient-stories section is an honest empty state; no fictional testimonials or recovery claims are displayed.
 
-Homepage video: `assets/home.mp4` autoplays muted and loops without a preview poster. Its source is attached after the homepage finishes loading, and the Videos page defers loading until the featured player nears the viewport. Other gallery clips play on demand.
+Homepage video: `assets/home.mp4` autoplays muted and loops without a preview poster. Its source is attached after the first page paint, and the Videos page defers loading until the featured player nears the viewport. Other gallery clips play on demand.
 
 
 Appointment schedule: Paras Hospital appointments are arranged by request; Bhupendra Multispeciality Hospital, Bhinmal is the second Saturday of each month, 10:00 AM–12:00 PM; Bhinmal Hospital is the second Saturday of each month, 12:00 PM–2:00 PM; Shims Hospital, Sanchore is the second Sunday of each month, 10:00 AM–2:00 PM. Requested slots are not confirmed until the clinic contacts the patient.

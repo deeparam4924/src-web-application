@@ -161,9 +161,15 @@
       delete heroVideoSource.dataset.src;
       heroVideo.load();
     };
+    const loadAfterFirstPaint = () => {
+      requestAnimationFrame(() => requestAnimationFrame(loadHeroVideo));
+    };
 
-    if (document.readyState === "complete") loadHeroVideo();
-    else window.addEventListener("load", loadHeroVideo, { once: true });
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", loadAfterFirstPaint, { once: true });
+    } else {
+      loadAfterFirstPaint();
+    }
   }
 
 })();
