@@ -96,7 +96,7 @@
   }
   const gallerySubmenu = createSubmenu(galleryLink, "gallery", "Gallery pages", [
     ["Photos", "photos.html"],
-    ["Videos", "videos.html"],
+    // ["Videos", "videos.html"],
     ["Blog", "blog.html"]
   ]);
   if (gallerySubmenu) submenuControllers.push(gallerySubmenu);
@@ -151,29 +151,6 @@
   document.querySelectorAll("[data-year]").forEach(el => {
     el.textContent = new Date().getFullYear();
   });
-
-  const heroVideo = document.querySelector(".home-hero-video");
-  const heroVideoSource = heroVideo?.querySelector("source[data-src]");
-  if (heroVideo && heroVideoSource) {
-    const loadHeroVideo = () => {
-      if (!heroVideoSource.dataset.src) return;
-      heroVideoSource.src = heroVideoSource.dataset.src;
-      delete heroVideoSource.dataset.src;
-      heroVideo.load();
-      heroVideo.play().catch(error => {
-        console.error("Could not autoplay the homepage video.", error);
-      });
-    };
-    const loadAfterFirstPaint = () => {
-      requestAnimationFrame(() => requestAnimationFrame(loadHeroVideo));
-    };
-
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", loadAfterFirstPaint, { once: true });
-    } else {
-      loadAfterFirstPaint();
-    }
-  }
 
 })();
 
@@ -407,7 +384,7 @@
   const photoFilters = document.querySelector("#gallery-photo-filters");
   const videoRoot = document.querySelector("#gallery-video-categories");
   const featuredVideoRoot = document.querySelector("#gallery-featured-video");
-  if (!photoRoot && !videoRoot) return;
+  if (!photoRoot && !videoRoot && !featuredVideoRoot) return;
 
   const dialog = document.querySelector("#gallery-image-preview");
   const preview = dialog?.querySelector(".gallery-lightbox-image");
@@ -663,6 +640,11 @@
     });
   }
 
+  if (!photoRoot && !videoRoot) {
+    if (featuredVideoRoot) renderVideoCategories([]);
+    return;
+  }
+
   fetch("assets/gallery-manifest.json")
     .then(response => {
       if (!response.ok) throw new Error(`Gallery manifest request failed: ${response.status}`);
@@ -673,7 +655,7 @@
         throw new Error("Gallery manifest must include image and video category lists.");
       }
       if (photoRoot && photoFilters) renderPhotoCategories(manifest.images);
-      if (videoRoot || featuredVideoRoot) renderVideoCategories(manifest.videos);
+      if (videoRoot) renderVideoCategories(manifest.videos);
     })
     .catch(error => {
       console.error("Could not load gallery media.", error);
