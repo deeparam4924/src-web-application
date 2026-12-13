@@ -2240,3 +2240,969 @@ h3 { color: var(--ink); }
       transition: none;
     }
   }
+
+/* Dark theme and restrained motion refinements */
+:root {
+  color-scheme: dark;
+  --paper: #111d2e;
+  --soft: #16263a;
+  --ink: #e8f0f8;
+  --muted: #b4c3d1;
+  --line: #354b62;
+  --teal: #69ddd2;
+  --shadow: 0 20px 55px rgba(0, 0, 0, .34);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+h1, h2, h3,
+.home-about-copy h2,
+.home-hospital-copy h2,
+.home-patient-stories-inner h2,
+.home-credential-card h3,
+.expertise-card h3,
+.home-why-card h3,
+.patient-story-card-copy h3,
+.gallery-card figcaption strong {
+  color: #edf5fc;
+}
+
+.site-header {
+  background: rgba(13, 25, 40, .88);
+  border-color: rgba(125, 155, 181, .28);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .18);
+}
+
+.header-inner {
+  border-color: #3a5068;
+  background: rgba(22, 38, 58, .96);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .24);
+}
+
+.brand,
+.brand strong,
+.primary-nav a,
+.primary-nav a:hover,
+.primary-nav a[aria-current="page"] {
+  color: #e8f0f8;
+}
+
+.brand small,
+.brand .brand-credentials,
+.brand .brand-affiliation {
+  color: #adc1d2;
+}
+
+.brand .brand-credentials,
+.eyebrow,
+.section-heading .eyebrow,
+.service-label,
+.clinic-day,
+.gallery-card figcaption .gallery-item-number {
+  color: #75dcd3;
+}
+
+.nav-toggle {
+  border-color: #49627c;
+  background: #20344c;
+}
+
+.nav-toggle span:not(.sr-only) {
+  background: #e8f0f8;
+}
+
+.primary-nav {
+  background: #182a40;
+}
+
+.primary-nav .nav-submenu {
+  border-color: #3b536c;
+  background: #1b3048;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, .34);
+}
+
+.primary-nav .nav-submenu a,
+.nav-submenu-toggle {
+  color: #c3d2df;
+}
+
+.primary-nav .nav-submenu a:hover,
+.primary-nav .nav-submenu a:focus-visible,
+.nav-submenu-toggle:hover,
+.nav-submenu-toggle:focus-visible {
+  background: #29445e;
+  color: #8ce3dc;
+}
+
+.hero,
+.page-hero,
+.home-hero,
+.home-page .home-hero {
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 82% 25%, rgba(52, 172, 177, .16), transparent 32%),
+    radial-gradient(ellipse at 12% 90%, rgba(41, 126, 179, .13), transparent 38%),
+    linear-gradient(125deg, #14253a 0%, #1b3048 56%, #14283e 100%);
+}
+
+.home-hero::before {
+  background:
+    radial-gradient(circle at 16% 78%, rgba(42, 169, 184, .13), transparent 28%),
+    radial-gradient(circle at 88% 18%, rgba(45, 136, 190, .16), transparent 25%);
+  animation: ambient-glow 18s ease-in-out infinite alternate;
+}
+
+.page-hero {
+  border-color: #344b63;
+}
+
+.home-hero h1,
+.page-hero h1,
+h1, h2, h3 {
+  color: #edf5fc;
+}
+
+.home-hero h1 span,
+.home-hero h1 em,
+.page-hero h1 em,
+h2 em {
+  color: #78dcd4;
+}
+
+.home-hero-description,
+.home-hero-trust,
+.home-hero-affiliation,
+.home-about-copy > p:not(.eyebrow),
+.home-hospital-copy > p:not(.eyebrow),
+.home-patient-stories-inner > div:first-child > p:last-child,
+.home-hospital-care li,
+.service-card-body > p:not(.service-label),
+.approach-grid p,
+.clinic-card-home p,
+.home-credential-card ul,
+.home-credential-card > p:last-child,
+.expertise-card > p,
+.home-why-card p,
+.home-why-facts span,
+.patient-story-summary,
+.gallery-card figcaption span,
+.gallery-empty p,
+.service-detail-copy > p:not(.eyebrow),
+.service-detail-note > p,
+.contact-info > p:not(.eyebrow) {
+  color: #b1c2d1;
+}
+
+.home-hero-kicker,
+.home-hero-qualifications,
+.home-credentials li,
+.home-hero-actions .button-outline,
+.home-why-facts > div,
+.home-symptom-cta,
+.hero-info-card {
+  border-color: #3c566f;
+  background: rgba(28, 47, 69, .96);
+  color: #e2edf6;
+}
+
+.home-hero-actions .button-outline {
+  color: #e2edf6 !important;
+}
+
+.hero-info-card strong,
+.home-credential-card > p:last-child strong,
+.home-why-facts strong {
+  color: #edf5fc;
+}
+
+.home-hero-lead,
+.home-hero-subtitle,
+.home-clinic-schedule-link,
+.home-hero-trust i,
+.expertise-links a::after {
+  color: #77ded5;
+}
+
+.portrait-frame,
+.home-about-photo img,
+.home-hospital-art {
+  border-color: #344d66;
+  background: linear-gradient(145deg, #20354d, #29445b);
+  box-shadow: 0 24px 58px rgba(0, 0, 0, .3);
+}
+
+.hero-info-icon,
+.home-hero-trust i,
+.trust-icon,
+.card-symbol,
+.condition-icon,
+.detail-icon,
+.symptom-icon,
+.home-why-icon,
+.gallery-play {
+  background: #24435b;
+  color: #80e2d9;
+}
+
+.trust-strip,
+.section-soft,
+.home-approach,
+.home-expertise,
+.home-patient-stories,
+.home-why-choose,
+.story-section,
+.symptom-section {
+  border-color: #32485f;
+  background: linear-gradient(145deg, #14243a, #192b40);
+}
+
+.info-card,
+.card,
+.condition-card,
+.clinic-card,
+.story-card,
+.feedback-card,
+.condition-block,
+.form-panel,
+.appointment-form,
+.appointment-schedule-card,
+.symptom-group,
+.faq-list details,
+.service-card,
+.clinic-card-home,
+.approach-grid article,
+.home-credential-card,
+.expertise-card,
+.patient-story-card,
+.patient-story-video,
+.home-why-card,
+.home-why-facts > div,
+.home-symptom-cta,
+.gallery-card,
+.gallery-empty {
+  border-color: #354c64;
+  background: #1a2d45;
+  color: var(--ink);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .18);
+}
+
+.info-card p,
+.story-card p,
+.feedback-card p,
+.condition-block p,
+.form-panel > p,
+.appointment-schedule-info p,
+.appointment-time-list li,
+.faq-list details p,
+.home-symptom-cta p,
+.expertise-links a,
+.gallery-empty p {
+  color: #b1c2d1;
+}
+
+.arrow-link,
+.detail-row a,
+.symptom-links a,
+.expertise-links a,
+.service-index a,
+.gallery-section-nav a,
+.gallery-card figcaption strong,
+.faq-list summary,
+.appointment-schedule-meta strong,
+.appointment-schedule-info h3,
+.appointment-time-list li strong {
+  color: #dceaf5;
+}
+
+.service-card,
+.gallery-card,
+.patient-story-video,
+.home-credential-card,
+.expertise-card,
+.clinic-card-home,
+.approach-grid article {
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease, background .28s ease;
+}
+
+.service-card-body h3,
+.service-card-body h2,
+.gallery-category-title,
+.gallery-card figcaption .gallery-item-number {
+  color: #e5f1fb;
+}
+
+.service-index a,
+.gallery-section-nav a,
+.gallery-photo-filter {
+  border-color: #415b75;
+  background: #20354e;
+  color: #c8dcec;
+}
+
+.gallery-photo-filter:hover,
+.gallery-photo-filter[aria-pressed="true"] {
+  border-color: #59cfc6;
+  background: #1a5060;
+  color: #f0fffd;
+}
+
+.gallery-card img,
+.gallery-card video,
+.service-card > img,
+.service-detail-art,
+.home-page .home-video-frame {
+  background: #14243a;
+}
+
+.home-page .home-video-frame {
+  border-color: #3a536d;
+}
+
+.home-video-label {
+  background: rgba(7, 17, 30, .92);
+}
+
+.story-note,
+.patient-story-summary {
+  border-left-color: #59cfc6;
+  background: #1d364b;
+  color: #d0dce6;
+}
+
+.verified-story-badge {
+  border-color: #2e6c5a;
+  background: #1b4439;
+  color: #a9e4ca;
+}
+
+.patient-review-guide-badge {
+  border-color: #355a72;
+  background: #203b52;
+  color: #c2dceb;
+}
+
+.urgent-note {
+  border-color: #624d30;
+  border-left-color: #d69b43;
+  background: #3b3326;
+  color: #efcf97;
+}
+
+.urgent-note strong,
+.urgent-note p {
+  color: #efcf97;
+}
+
+.demo-banner,
+.feedback-card .placeholder-tag {
+  border-color: #6a5432;
+  background: #3b3326;
+  color: #efd39c;
+}
+
+.gallery-load-error {
+  border-color: #70463d;
+  background: #402929;
+  color: #f1b6a7;
+}
+
+.appointment-frequency,
+.slot-hint {
+  border-color: #2e5261;
+  background: #1e3b49;
+  color: #a7e0da;
+}
+
+.appointment-form input,
+.appointment-form select,
+.appointment-form textarea,
+input,
+select,
+textarea {
+  border-color: #49627b;
+  background: #17283d;
+  color: #e7eef6;
+  color-scheme: dark;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #8fa3b6;
+}
+
+.appointment-form .consent-line {
+  border-color: #3c536c;
+  background: #20334a;
+  color: #c4d2df;
+}
+
+.button-outline,
+.home-hero-actions .button-outline {
+  border-color: #52718a !important;
+  background: #244057 !important;
+  color: #e4f0f8 !important;
+}
+
+.button-outline:hover,
+.home-hero-actions .button-outline:hover {
+  border-color: #72ddd4 !important;
+  background: #2c566d !important;
+  color: #fff !important;
+}
+
+.button,
+.nav-cta,
+.info-card,
+.service-card,
+.home-why-card,
+.story-card,
+.feedback-card,
+.condition-block,
+.gallery-card {
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease, filter .28s ease;
+}
+
+.button:hover,
+.nav-cta:hover {
+  transform: translateY(-3px) scale(1.015);
+  filter: brightness(1.12);
+  box-shadow: 0 16px 34px rgba(26, 169, 184, .22);
+}
+
+@media (hover: hover) {
+  .info-card:hover,
+  .service-card:hover,
+  .home-why-card:hover,
+  .story-card:hover,
+  .feedback-card:hover,
+  .condition-block:hover,
+  .gallery-card:hover,
+  .home-credential-card:hover,
+  .expertise-card:hover {
+    transform: translateY(-5px);
+    border-color: #4b8190;
+    box-shadow: 0 20px 42px rgba(0, 0, 0, .35);
+  }
+}
+
+.home-hero-kicker span {
+  animation: accent-pulse 2.8s ease-in-out infinite;
+}
+
+.hero-info-card {
+  animation: calm-float 7s ease-in-out infinite;
+}
+
+.hero-orbit.orbit-one {
+  animation: orbit-breathe 11s ease-in-out infinite;
+}
+
+.hero-orbit.orbit-two {
+  animation-duration: 30s;
+}
+
+.reveal-on-scroll {
+  translate: 0 24px;
+  transition-duration: .72s;
+}
+
+@keyframes ambient-glow {
+  from { opacity: .58; transform: scale(1) translate3d(-1%, 0, 0); }
+  to { opacity: .92; transform: scale(1.05) translate3d(1%, -1%, 0); }
+}
+
+@keyframes accent-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(105, 221, 210, .25); }
+  50% { box-shadow: 0 0 0 7px rgba(105, 221, 210, 0); }
+}
+
+@keyframes calm-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -6px; }
+}
+
+@keyframes orbit-breathe {
+  0%, 100% { opacity: .42; transform: scale(.98); }
+  50% { opacity: .82; transform: scale(1.03); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero::before,
+  .home-hero-kicker span,
+  .hero-info-card,
+  .hero-orbit.orbit-one {
+    animation: none !important;
+  }
+
+  .reveal-on-scroll {
+    translate: none;
+    transition: none;
+  }
+
+  .button,
+  .nav-cta,
+  .info-card,
+  .service-card,
+  .home-why-card,
+  .story-card,
+  .feedback-card,
+  .condition-block,
+  .gallery-card {
+    transition: none;
+  }
+}
+
+.home-hero,
+.page-hero,
+.home-expertise,
+.home-patient-stories,
+.home-why-choose,
+.cta-band {
+  position: relative;
+  isolation: isolate;
+}
+
+.home-hero::after,
+.page-hero::after,
+.home-expertise::after,
+.home-patient-stories::after,
+.home-why-choose::after,
+.cta-band::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  height: clamp(42px, 5vw, 72px);
+  background: url("wave-divider.svg") center bottom / 100% 100% no-repeat;
+  content: "";
+  opacity: .78;
+  pointer-events: none;
+}
+
+.home-hero > .container,
+.page-hero > .container,
+.home-expertise > .container,
+.home-patient-stories > .container,
+.home-why-choose > .container,
+.cta-band > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.home-expertise {
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(46, 203, 192, .1), transparent 36%),
+    radial-gradient(ellipse at 90% 80%, rgba(129, 106, 224, .13), transparent 34%),
+    linear-gradient(145deg, #14243a, #192b40);
+}
+
+.home-patient-stories {
+  background:
+    radial-gradient(ellipse at 85% 22%, rgba(57, 143, 232, .13), transparent 34%),
+    radial-gradient(ellipse at 12% 85%, rgba(52, 200, 190, .08), transparent 35%),
+    linear-gradient(145deg, #14243a, #192b40);
+}
+
+.home-why-choose {
+  background:
+    radial-gradient(ellipse at 15% 75%, rgba(46, 203, 192, .1), transparent 36%),
+    radial-gradient(ellipse at 88% 18%, rgba(129, 106, 224, .12), transparent 34%),
+    linear-gradient(145deg, #14243a, #192b40);
+}
+
+/* Light color theme with the wave accents retained */
+:root {
+  color-scheme: light;
+  --paper: #f5f9fc;
+  --soft: #edf5fa;
+  --ink: #17334b;
+  --muted: #60788b;
+  --line: #d3e2ec;
+  --teal: #168f94;
+  --shadow: 0 18px 48px rgba(8, 47, 98, .1);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body h1,
+body h2,
+body h3,
+body .home-about-copy h2,
+body .home-hospital-copy h2,
+body .home-patient-stories-inner h2,
+body .home-credential-card h3,
+body .expertise-card h3,
+body .home-why-card h3,
+body .patient-story-card-copy h3,
+body .gallery-card figcaption strong {
+  color: #12314d;
+}
+
+body .site-header {
+  background: rgba(255, 255, 255, .94);
+  border-color: rgba(184, 210, 224, .82);
+  box-shadow: 0 8px 28px rgba(8, 47, 98, .07);
+}
+
+body .header-inner {
+  border-color: #d3e2ec;
+  background: rgba(255, 255, 255, .97);
+  box-shadow: 0 12px 32px rgba(8, 47, 98, .09);
+}
+
+body .brand,
+body .brand strong,
+body .primary-nav a {
+  color: #12314d;
+}
+
+body .brand small,
+body .brand .brand-credentials,
+body .brand .brand-affiliation {
+  color: #257ca6;
+}
+
+body .primary-nav a:hover,
+body .primary-nav a[aria-current="page"] {
+  color: #0876af;
+}
+
+body .nav-toggle {
+  border-color: #cbdce7;
+  background: #fff;
+}
+
+body .nav-toggle span:not(.sr-only) {
+  background: #12314d;
+}
+
+body .primary-nav {
+  background: #fff;
+
+}
+body .primary-nav .nav-submenu {
+  border-color: #d3e2ec;
+  background: #fff;
+  box-shadow: 0 18px 38px rgba(8, 47, 98, .12);
+}
+
+body .primary-nav .nav-submenu a,
+body .nav-submenu-toggle {
+  color: #4e6173;
+}
+
+body .primary-nav .nav-submenu a:hover,
+body .primary-nav .nav-submenu a:focus-visible,
+body .nav-submenu-toggle:hover,
+body .nav-submenu-toggle:focus-visible {
+  background: #edf6fa;
+  color: #0876af;
+}
+
+body .hero,
+body .page-hero,
+body .home-hero,
+body.home-page .home-hero {
+  color: #17334b;
+  background:
+    radial-gradient(ellipse at 82% 25%, rgba(52, 190, 183, .16), transparent 32%),
+    radial-gradient(ellipse at 12% 90%, rgba(73, 139, 218, .12), transparent 38%),
+    linear-gradient(125deg, #edf6fa 0%, #fff 56%, #e8f3f8 100%);
+}
+
+body .home-hero::before {
+  background:
+    radial-gradient(circle at 16% 78%, rgba(42, 169, 184, .12), transparent 28%),
+    radial-gradient(circle at 88% 18%, rgba(130, 106, 224, .1), transparent 25%);
+}
+
+body .page-hero {
+  border-color: #d7e5ed;
+}
+
+body .home-hero h1,
+body .page-hero h1 {
+  color: #082f62;
+}
+
+body .home-hero h1 span,
+body .home-hero h1 em,
+body .page-hero h1 em,
+body h2 em {
+  color: #087f91;
+}
+
+body .home-hero-description,
+body .home-hero-trust,
+body .home-hero-affiliation,
+body .home-about-copy > p:not(.eyebrow),
+body .home-hospital-copy > p:not(.eyebrow),
+body .home-patient-stories-inner > div:first-child > p:last-child,
+body .home-hospital-care li,
+body .service-card-body > p:not(.service-label),
+body .approach-grid p,
+body .clinic-card-home p,
+body .home-credential-card ul,
+body .home-credential-card > p:last-child,
+body .expertise-card > p,
+body .home-why-card p,
+body .home-why-facts span,
+body .patient-story-summary,
+body .gallery-card figcaption span,
+body .gallery-empty p,
+body .service-detail-copy > p:not(.eyebrow),
+body .service-detail-note > p {
+  color: #5d7283;
+}
+
+body .home-hero-kicker,
+body .home-hero-qualifications,
+body .home-credentials li,
+body .home-hero-actions .button-outline,
+body .home-why-facts > div,
+body .home-symptom-cta,
+body .hero-info-card {
+  border-color: #d4e4ed;
+  background: rgba(255, 255, 255, .9);
+  color: #31556d;
+}
+
+body .home-hero-actions .button-outline {
+  color: #12314d !important;
+}
+
+body .hero-info-card strong,
+body .home-credential-card > p:last-child strong,
+body .home-why-facts strong {
+  color: #12314d;
+}
+
+body .home-hero-lead,
+body .home-hero-subtitle,
+body .home-clinic-schedule-link {
+  color: #197e91;
+}
+
+body .portrait-frame,
+body .home-about-photo img,
+body .home-hospital-art {
+  border-color: rgba(255, 255, 255, .94);
+  background: linear-gradient(145deg, #dcedf6, #edf7f9);
+  box-shadow: 0 24px 58px rgba(8, 47, 98, .15);
+}
+
+body .hero-info-icon,
+body .trust-icon,
+body .card-symbol,
+body .condition-icon,
+body .detail-icon,
+body .symptom-icon,
+body .home-why-icon,
+body .gallery-play {
+  background: #e7f3f8;
+  color: #0876af;
+}
+
+body .trust-strip,
+body .section-soft,
+body .symptom-section,
+body .story-section {
+  border-color: #d8e6ee;
+  background: linear-gradient(145deg, #f3f8fb, #eaf3f8);
+}
+
+body .home-expertise,
+body .home-patient-stories,
+body .home-why-choose {
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(46, 190, 184, .09), transparent 36%),
+    radial-gradient(ellipse at 90% 80%, rgba(129, 106, 224, .08), transparent 34%),
+    linear-gradient(145deg, #f1f7fb, #e8f2f8);
+}
+
+body .info-card,
+body .card,
+body .condition-card,
+body .clinic-card,
+body .story-card,
+body .feedback-card,
+body .condition-block,
+body .form-panel,
+body .appointment-form,
+body .appointment-schedule-card,
+body .symptom-group,
+body .faq-list details,
+body .service-card,
+body .clinic-card-home,
+body .approach-grid article,
+body .home-credential-card,
+body .expertise-card,
+body .patient-story-card,
+body .patient-story-video,
+body .home-why-card,
+body .home-why-facts > div,
+body .home-symptom-cta,
+body .gallery-card,
+body .gallery-empty {
+  border-color: #d3e2ec;
+  background: #fff;
+  color: #17334b;
+  box-shadow: 0 14px 36px rgba(8, 47, 98, .08);
+}
+
+body .info-card p,
+body .story-card p,
+body .feedback-card p,
+body .condition-block p,
+body .form-panel > p,
+body .appointment-schedule-info p,
+body .appointment-time-list li,
+body .faq-list details p,
+body .home-symptom-cta p,
+body .expertise-links a,
+body .gallery-empty p {
+  color: #5d7283;
+}
+
+body .arrow-link,
+body .detail-row a,
+body .symptom-links a,
+body .expertise-links a,
+body .service-index a,
+body .gallery-section-nav a,
+body .gallery-card figcaption strong,
+body .faq-list summary,
+body .appointment-schedule-meta strong,
+body .appointment-schedule-info h3,
+body .appointment-time-list li strong {
+  color: #155d89;
+}
+
+body .service-card-body h3,
+body .service-card-body h2,
+body .gallery-category-title {
+  color: #12314d;
+}
+
+body .service-index a,
+body .gallery-section-nav a,
+body .gallery-photo-filter {
+  border-color: #d6e5ec;
+  background: #fff;
+  color: #155d89;
+}
+
+body .gallery-photo-filter:hover,
+body .gallery-photo-filter[aria-pressed="true"] {
+  border-color: #12365a;
+  background: #12365a;
+  color: #fff;
+}
+
+body .gallery-card img,
+body .gallery-card video,
+body .service-card > img,
+body .service-detail-art,
+body.home-page .home-video-frame {
+  background: #eaf5f8;
+}
+
+body.home-page .home-video-frame {
+  border-color: rgba(255, 255, 255, .94);
+}
+
+body .home-video-label {
+  background: rgba(16, 45, 75, .9);
+}
+
+body .story-note,
+body .patient-story-summary {
+  border-left-color: #2d8491;
+  background: #f2f7fa;
+  color: #536b7d;
+}
+
+body .urgent-note {
+  border-color: #eddaa9;
+  border-left-color: #d69b43;
+  background: #fff7e8;
+  color: #64451d;
+}
+
+body .urgent-note strong,
+body .urgent-note p {
+  color: #64451d;
+}
+
+body .demo-banner,
+body .feedback-card .placeholder-tag {
+  border-color: #e4c782;
+  background: #fff8e8;
+  color: #684d1d;
+}
+
+body .gallery-load-error {
+  border-color: #f1c8b7;
+  background: #fff4ef;
+  color: #7d3321;
+}
+
+body .appointment-frequency,
+body .slot-hint {
+  border-color: #c6e1e4;
+  background: #edf8f7;
+  color: #226e72;
+}
+
+body .appointment-form input,
+body .appointment-form select,
+body .appointment-form textarea,
+body input,
+body select,
+body textarea {
+  border-color: #cdd9e2;
+  background: #fff;
+  color: #17334b;
+  color-scheme: light;
+}
+
+body input::placeholder,
+body textarea::placeholder {
+  color: #74899a;
+}
+
+body .appointment-form .consent-line {
+  border-color: #d8e4ea;
+  background: #f6f9fb;
+  color: #536b7d;
+}
+
+body .button-outline,
+body .home-hero-actions .button-outline {
+  border-color: #bdd5e2 !important;
+  background: rgba(255, 255, 255, .92) !important;
+  color: #12314d !important;
+}
+
+body .button-outline:hover,
+body .home-hero-actions .button-outline:hover {
+  border-color: #29a9b8 !important;
+  background: #fff !important;
+  color: #12314d !important;
+}
+
+.home-hero::after,
+.page-hero::after,
+.home-expertise::after,
+.home-patient-stories::after,
+.home-why-choose::after,
+.cta-band::after {
+  opacity: .92;
+}
