@@ -18,7 +18,7 @@ A responsive multi-page HTML/CSS/JavaScript website for Dr. Shankara Ram Choudha
 - `assets/script.js` — mobile navigation, service submenu, scroll-reveal animations, automatic treatment carousel, social profile links, footer year and appointment portal link
 - `partials/site-footer.html` — shared footer source included in every static page at build time
 - `scripts/build_site.py` — assembles the deployable static site and injects the shared footer
-- `assets/home.mp4` — homepage and featured video, muted autoplay
+- `assets/home.mp4` — optimized 5 MB, 480p homepage and featured video, muted autoplay
 - `assets/paras-hospital-udaipur.jpg` — hospital image in the homepage Hospital Affiliation section
 - The shared footer uses a lazy-loaded map for Dr. Choudhary's Udaipur listing.
 - `assets/symptom-*.png` — supplied illustrations used in the homepage symptom guide and service cards

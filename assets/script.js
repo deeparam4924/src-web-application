@@ -575,13 +575,13 @@
           }
           mediaObserver.unobserve(video);
         });
-      }, { rootMargin: "200px" })
+      }, { rootMargin: "0px" })
       : null;
     const createVideoCard = item => {
       const card = makeElement("figure", "gallery-card");
       const media = makeElement("video", "gallery-card-video");
       const autoplay = Boolean(item.autoplay);
-      media.controls = true;
+      media.controls = !autoplay;
       media.preload = autoplay ? "auto" : "none";
       media.playsInline = true;
       media.autoplay = autoplay;
