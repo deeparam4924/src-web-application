@@ -206,7 +206,6 @@
       const clone = card.cloneNode(true);
       clone.setAttribute("aria-hidden", "true");
       clone.setAttribute("inert", "");
-      clone.querySelectorAll("img").forEach(image => { image.loading = "eager"; });
       return clone;
     });
     track.append(...clones);
@@ -360,7 +359,7 @@
       const parent = target.parentElement;
       const siblingIndex = siblingCounts.get(parent) || 0;
       siblingCounts.set(parent, siblingIndex + 1);
-      target.style.setProperty("--reveal-delay", `${Math.min(siblingIndex, 4) * 70}ms`);
+      target.style.setProperty("--reveal-delay", `${Math.min(siblingIndex, 4) * 35}ms`);
       target.classList.add("reveal-on-scroll");
       observer.observe(target);
     });
@@ -536,12 +535,32 @@
     const featuredItem = {
       src: "assets/home.mp4",
       type: "video/mp4",
-      poster: "assets/images/video_preview/home.jpg",
-      alt: "Featured homepage video"
+      alt: "Featured homepage video",
+      autoplay: true
     };
-    const createVideoCard = (item, autoplay = false) => {
+    const mediaObserver = "IntersectionObserver" in window
+      ? new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          const video = entry.target;
+          if (video.dataset.poster) {
+            video.poster = video.dataset.poster;
+            delete video.dataset.poster;
+          }
+          const deferredSource = video.querySelector("source[data-src]");
+          if (deferredSource) {
+            deferredSource.src = deferredSource.dataset.src;
+            delete deferredSource.dataset.src;
+            video.load();
+          }
+          mediaObserver.unobserve(video);
+        });
+      }, { rootMargin: "200px" })
+      : null;
+    const createVideoCard = item => {
       const card = makeElement("figure", "gallery-card");
       const media = makeElement("video", "gallery-card-video");
+      const autoplay = Boolean(item.autoplay);
       media.controls = true;
       media.preload = autoplay ? "auto" : "none";
       media.playsInline = true;
@@ -549,19 +568,31 @@
       media.muted = autoplay;
       media.loop = autoplay;
       media.setAttribute("aria-label", item.alt);
-      if (item.poster) media.poster = item.poster;
+      if (item.poster && mediaObserver) {
+        media.dataset.poster = item.poster;
+      } else if (item.poster) {
+        media.poster = item.poster;
+      }
       const source = makeElement("source");
-      source.src = item.src;
+      const sourceDeferred = autoplay && mediaObserver;
+      if (sourceDeferred) {
+        source.dataset.src = item.src;
+      } else {
+        source.src = item.src;
+      }
       source.type = item.type;
       media.append(source, document.createTextNode("Your browser does not support HTML video."));
       card.append(media);
+      if (mediaObserver && (item.poster || sourceDeferred)) {
+        mediaObserver.observe(media);
+      }
       return card;
     };
 
     if (featuredVideoRoot) {
       featuredVideoRoot.replaceChildren();
       const feature = makeElement("div", "gallery-featured-card");
-      feature.append(createVideoCard(featuredItem, true));
+      feature.append(createVideoCard(featuredItem));
       featuredVideoRoot.append(feature);
     }
 

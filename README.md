@@ -8,7 +8,7 @@ A responsive multi-page HTML/CSS/JavaScript website for Dr. Shankara Ram Choudha
 - `services.html` — service directory
 - Individual service pages: `brain-tumor-surgery.html`, `minimally-invasive-spine-surgery.html`, `endoscopic-spine-surgery.html`, `stroke-management.html`, `trauma-emergency-neurosurgery.html`, `spine-fixation-decompression.html`, `chronic-back-pain-treatment.html`, `peripheral-nerve-surgery.html` and `ube-spine-surgery.html`
 - `photos.html` — category-filtered photo grid and full-size viewer
-- `videos.html` — featured video and preview grid with manual playback
+- `videos.html` — featured video and preview grid with on-demand playback
 - `blog.html` — general patient education articles
 - `conditions.html` — conditions and care information
 - `clinic.html` — locations and visiting schedules
@@ -18,7 +18,7 @@ A responsive multi-page HTML/CSS/JavaScript website for Dr. Shankara Ram Choudha
 - `assets/script.js` — mobile navigation, service submenu, scroll-reveal animations, automatic treatment carousel, social profile links, footer year and appointment portal link
 - `partials/site-footer.html` — shared footer source included in every static page at build time
 - `scripts/build_site.py` — assembles the deployable static site and injects the shared footer
-- `assets/home.mp4` — homepage video, muted autoplay, continuous loop and controls
+- `assets/home.mp4` — homepage and featured video, muted autoplay
 - `assets/paras-hospital-udaipur.jpg` — hospital image in the homepage Hospital Affiliation section
 - The shared footer uses a lazy-loaded map for Dr. Choudhary's Udaipur listing.
 - `assets/symptom-*.png` — supplied illustrations used in the homepage symptom guide and service cards
@@ -39,8 +39,8 @@ The gallery is built from `assets/gallery-manifest.json`, which is generated fro
 - Photos appear in a grid with filters for All, Hospital, Surgery, Events, Awards and Patients. Clicking a photo opens a full-size preview.
 - Current photo folder filters are: `shankar` → Hospital, `clinical_cases` → Surgery, `news_paper` → Events, `awards` → Awards and `consulting` → Patients.
 - Put photos in these category folders under `assets/images/`, such as `assets/images/clinical_cases/cc_13.jpeg`. Numbered filenames must end in an underscore and number (for example, `cc_13.jpeg`, `np_9.png`, or `event_2.webp`).
-- Put videos in `assets/videos/`, optionally inside category folders, using the same numbered filename pattern (for example, `v_7.mp4` or `education/lesson_1.mp4`). The Videos page features `assets/home.mp4`, which autoplays muted and loops with controls; gallery videos play on demand.
-- Add video posters with the same filename stem as the video, such as `assets/images/video_preview/v_7.jpg` for `assets/videos/v_7.mp4`. For videos in a category folder, mirror that folder under `assets/images/video_preview/`. The homepage clip uses `assets/images/video_preview/home.jpg`.
+- Put videos in `assets/videos/`, optionally inside category folders, using the same numbered filename pattern (for example, `v_7.mp4` or `education/lesson_1.mp4`). The Videos page features `assets/home.mp4`, which starts muted when visible; other gallery videos play on demand.
+- Add video posters with the same filename stem as the video, such as `assets/images/video_preview/v_7.jpg` for `assets/videos/v_7.mp4`. For videos in a category folder, mirror that folder under `assets/images/video_preview/`.
 - After adding or renaming media locally, regenerate the manifest with `python3 scripts/generate_gallery_manifest.py`. On pushes to `main`, the Gallery Manifest workflow regenerates and commits it automatically; GitHub Actions must be enabled with repository workflow permissions set to read and write contents.
 
 ## Publish with GitHub Pages
@@ -73,7 +73,7 @@ Doctor portraits: `assets/s_1.jpeg` is used on the homepage and `assets/images/s
 
 Design update: refined typography, deep navy/teal palette, soft gradients, elevated cards and accessible focus states. The homepage now presents the doctor profile, qualifications, fellowship and academic contributions, three expertise areas, nine service links, a symptom guide, Paras Hospital affiliation and a three-question FAQ preview. All nine FAQs are available on `faq.html`, linked from the Q&A navigation. The shared responsive footer includes doctor information, quick links, phone and social links, and a lazy-loaded map for Dr. Choudhary's Udaipur listing. The patient-stories section is an honest empty state; no fictional testimonials or recovery claims are displayed.
 
-Homepage video: `assets/home.mp4` is the current homepage clip. It starts muted, loops continuously and retains playback controls.
+Homepage video: `assets/home.mp4` autoplays muted and loops on the homepage and Videos page without a preview poster; the Videos page defers loading until the featured player nears the viewport. Other gallery clips play on demand.
 
 
 Appointment schedule: Paras Hospital appointments are arranged by request; Bhupendra Multispeciality Hospital, Bhinmal is the second Saturday of each month, 10:00 AM–12:00 PM; Bhinmal Hospital is the second Saturday of each month, 12:00 PM–2:00 PM; Shims Hospital, Sanchore is the second Sunday of each month, 10:00 AM–2:00 PM. Requested slots are not confirmed until the clinic contacts the patient.
